@@ -1,0 +1,5 @@
+{
+  "name": "MiPromedio Notas",
+  "description": "Portal académico chileno para seguimiento de notas, promedio general y simulación de promoción bajo el Decreto 67.",
+  "requestFramePermissions": []
+}
