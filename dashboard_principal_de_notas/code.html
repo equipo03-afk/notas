@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-variant":"#d3e4fe","on-error-container":"#93000a","tertiary":"#5c0008","surface-container-low":"#eff4ff","background":"#f8f9ff","surface-container-high":"#dce9ff","on-tertiary-fixed":"#410004","on-secondary-container":"#00714d","tertiary-fixed":"#ffdad7","tertiary-fixed-dim":"#ffb3ad","secondary":"#006c49","on-primary-fixed":"#00164e","on-secondary-fixed-variant":"#005236","inverse-surface":"#213145","secondary-fixed-dim":"#4edea3","on-tertiary-fixed-variant":"#930013","error":"#ba1a1a","on-tertiary":"#ffffff","primary-fixed":"#dce1ff","inverse-on-surface":"#eaf1ff","primary":"#00236f","on-secondary-fixed":"#002113","secondary-container":"#6cf8bb","inverse-primary":"#b6c4ff","on-primary-fixed-variant":"#264191","on-surface":"#0b1c30","on-surface-variant":"#444651","secondary-fixed":"#6ffbbe","on-primary":"#ffffff","surface-container":"#e5eeff","surface-tint":"#4059aa","on-tertiary-container":"#ff8a83","error-container":"#ffdad6","tertiary-container":"#860011","on-background":"#0b1c30","primary-fixed-dim":"#b6c4ff","surface-bright":"#f8f9ff","surface-container-lowest":"#ffffff","on-error":"#ffffff","outline-variant":"#c5c5d3","on-secondary":"#ffffff","on-primary-container":"#90a8ff","surface-dim":"#cbdbf5","surface":"#f8f9ff","surface-container-highest":"#d3e4fe","primary-container":"#1e3a8a","outline":"#757682"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin-tablet":"2rem","space-md":"1rem","space-xs":"0.25rem","space-xl":"2rem","space-lg":"1.5rem","margin":"1rem","space-sm":"0.5rem","gutter":"1rem"},"fontFamily":{"headline-lg":["Manrope"],"display":["Manrope"],"headline-md":["Manrope"],"body-lg":["Hanken Grotesk"],"body-sm":["Hanken Grotesk"],"label-md":["Hanken Grotesk"],"body-md":["Hanken Grotesk"],"label-lg":["Hanken Grotesk"],"grade-display":["Manrope"],"headline-sm":["Manrope"]},"fontSize":{"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"700"}],"display":["26px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"800"}],"headline-md":["22px",{"lineHeight":"28px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"grade-display":["24px",{"lineHeight":"28px","letterSpacing":"-0.02em","fontWeight":"800"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Logo MiPromedio Escolar" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBPrfTwPpQi6Fk4ILWvNX6XS1m2gppNd6AX0a7TlPSoHMpW07vEBeTQGokLt2ePh6O6_Z7voSL6Y_TkE5y5jPHgg0EDa2FtjaSGkfQmwXCClSKL86qhM2JuB44XKc-KjY9DyGxaHAH9_MvNHQX8jMkuFusODACQZoagYInYi4u77nc7LYnlTmt6LTnCcTqreYymSmokS9VuwXTXwzr2x0_fz5Hxvkx4Ft3xhqUxHA_Iog"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">MiPromedio</span><span class="font-body-sm text-body-sm text-on-surface-variant font-medium leading-none">Notas</span></div></div><div class="flex items-center gap-space-sm"><button aria-label="Perfil de estudiante" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_1px_4px_rgba(0,0,0,0.1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6IEzEhDkyeX5UvuNZQis-dV8HhaPLoUtcYHFh8x5qMNbnUoce1CAssexdpKrSxHaNZdgxD2x6EPNK8CKLmNtL-Vvon6TZJeOjMfbJqu-KhlPv7PSOg5n1uVW3y3Yas0s-Y_JjuH-oU8FJsN_S-ddwHCq_VkydSTdmnf5436JHDSBJal-SXFChNjdczKUdh1DsExHt9775sUmsiCIbk9xStX_lsF8HSiA2yPjZzxzh"/></button></div></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-8 space-y-space-md">
+<!-- Greeting Header -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h1 class="font-headline-md text-headline-md text-on-surface font-extrabold tracking-tight">Hola, Benjamín</h1>
+<span aria-label="Saludo" class="inline-block animate-bounce text-[20px] origin-bottom-right" role="img">&amp;👋</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-primary">school</span>
+<span>Liceo Bicentenario de Los Ángeles • 2° Medio B</span>
+</p>
+</div>
+<!-- Mini contextual badge: Asistencia -->
+<div class="bg-surface-container-high px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+<div class="flex flex-col items-end leading-none">
+<span class="font-label-md text-label-md text-on-surface font-bold">92%</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Asistencia</span>
+</div>
+</div>
+</div>
+<!-- Semester Segmented Control -->
+<div class="w-full bg-surface-container-low p-1 rounded-xl flex items-center justify-between shadow-sm" role="tablist">
+<button aria-selected="false" class="flex-1 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all text-center" role="tab">
+      1° Semestre
+    </button>
+<button aria-selected="true" class="flex-1 py-2 rounded-lg font-label-lg text-label-lg bg-surface-container-lowest text-primary-container shadow-sm font-bold transition-all text-center flex items-center justify-center gap-1" role="tab">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+      2° Semestre
+    </button>
+<button aria-selected="false" class="flex-1 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all text-center" role="tab">
+      Anual
+    </button>
+</div>
+<!-- Hero Status Card (Decreto 67 Real-Time Engine) -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-md relative overflow-hidden">
+<!-- Subtle energetic radial backdrop -->
+<div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-surface-container-high/60 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col space-y-space-sm">
+<!-- Top meta in hero -->
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-bold">
+          Rendimiento Global
+        </span>
+<!-- Chilean Decreto 67 Badge -->
+<span class="inline-flex items-center gap-1 bg-surface-container-low text-primary px-2 py-0.5 rounded-full font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[13px]">gavel</span>
+          Decreto 67/2018
+        </span>
+</div>
+<!-- Prominent Grade & Promotion Status Row -->
+<div class="flex items-baseline justify-between pt-1">
+<div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium block">Promedio General</span>
+<div class="flex items-baseline gap-1">
+<span class="font-display text-display text-primary-container tracking-tighter">5,2</span>
+<span class="font-label-md text-label-md text-secondary font-bold">/ 7,0</span>
+</div>
+</div>
+<!-- Dynamic Status Tag -->
+<div class="flex flex-col items-end">
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-lg text-label-lg font-bold tracking-tight">PASANDO DE CURSO</span>
+</div>
+<span class="text-[11px] text-secondary font-semibold mt-1">Situación al día</span>
+</div>
+</div>
+<!-- Explanatory Decreto 67 Law Compliance Note -->
+<div class="bg-surface-container-low p-2.5 rounded-lg flex items-start gap-2 mt-1">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5 shrink-0" style="font-variation-settings: 'FILL' 1;">verified</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+<strong class="text-on-surface font-semibold">Cumples Decreto 67:</strong> Con 1 asignatura reprobada, tu promedio general supera holgadamente el mínimo legal de <span class="font-bold text-on-surface">5,0</span>.
+        </p>
+</div>
+<!-- Mini Summary Statistics Strip -->
+<div class="grid grid-cols-3 gap-2 pt-2">
+<div class="bg-surface-container-low/70 p-2 rounded-lg flex flex-col items-center justify-center text-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Asignaturas</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">6</span>
+</div>
+<div class="bg-secondary-container/40 p-2 rounded-lg flex flex-col items-center justify-center text-center">
+<span class="font-body-sm text-body-sm text-secondary font-medium">Aprobadas</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-extrabold">5</span>
+</div>
+<div class="bg-error-container/40 p-2 rounded-lg flex flex-col items-center justify-center text-center">
+<span class="font-body-sm text-body-sm text-error font-medium">Rojas (&lt;4,0)</span>
+<span class="font-headline-sm text-headline-sm text-error font-extrabold">1</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section Title & Filter Chip -->
+<div class="flex items-center justify-between px-0.5 pt-1">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Asignaturas</h2>
+<span class="bg-surface-container-high text-primary text-xs font-bold px-2 py-0.5 rounded-full">6</span>
+</div>
+<button aria-label="Filtrar o cambiar orden" class="font-label-md text-label-md text-primary font-bold flex items-center gap-0.5 hover:underline">
+<span>Más críticas primero</span>
+<span class="material-symbols-outlined text-[16px]">swap_vert</span>
+</button>
+</div>
+<!-- Subject Cards List -->
+<div class="flex flex-col space-y-3">
+<!-- Card 1: Matemática -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col space-y-space-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between gap-2">
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Matemática</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Prof. Morales • Coef. 1 • 4 evals</p>
+</div>
+<!-- Average Badge -->
+<div class="bg-secondary-container/80 text-on-secondary-container px-3 py-1 rounded-xl flex flex-col items-center justify-center shrink-0">
+<span class="text-[10px] font-bold uppercase tracking-wider">Promedio</span>
+<span class="font-grade-display text-grade-display font-extrabold leading-none">4,9</span>
+</div>
+</div>
+<!-- Grades Pill Flow -->
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<span class="text-[11px] font-semibold text-on-surface-variant">Notas:</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">5,4</span>
+<span class="px-2.5 py-1 rounded-lg bg-error-container text-error font-label-md text-label-md font-extrabold">3,8</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">6,1</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">4,5</span>
+</div>
+</div>
+<!-- Card 2: Lengua y Literatura -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col space-y-space-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between gap-2">
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Lengua y Literatura</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Prof. Andrea Valenzuela • 3 evals</p>
+</div>
+<!-- Average Badge -->
+<div class="bg-secondary-container/80 text-on-secondary-container px-3 py-1 rounded-xl flex flex-col items-center justify-center shrink-0">
+<span class="text-[10px] font-bold uppercase tracking-wider">Promedio</span>
+<span class="font-grade-display text-grade-display font-extrabold leading-none">6,1</span>
+</div>
+</div>
+<!-- Grades Pill Flow -->
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<span class="text-[11px] font-semibold text-on-surface-variant">Notas:</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">6,0</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">6,5</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">5,8</span>
+</div>
+</div>
+<!-- Card 3: Historia, Geografía y Cs. Sociales (AT-RISK / ROJA) -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col space-y-space-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between gap-2">
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error shrink-0"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Historia, Geografía y Cs. Sociales</h3>
+</div>
+<div class="flex items-center gap-2 mt-0.5">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Prof. Soto • 3 evals</p>
+<span class="inline-flex items-center gap-0.5 text-error font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+              Riesgo
+            </span>
+</div>
+</div>
+<!-- Coral Red Alert Badge -->
+<div class="bg-error-container text-error px-3 py-1 rounded-xl flex flex-col items-center justify-center shrink-0">
+<span class="text-[10px] font-bold uppercase tracking-wider">Promedio</span>
+<span class="font-grade-display text-grade-display font-extrabold leading-none">3,7</span>
+</div>
+</div>
+<!-- Grades Pill Flow -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-[11px] font-semibold text-on-surface-variant">Notas:</span>
+<span class="px-2.5 py-1 rounded-lg bg-error-container text-error font-label-md text-label-md font-extrabold">3,2</span>
+<span class="px-2.5 py-1 rounded-lg bg-error-container text-error font-label-md text-label-md font-extrabold">3,8</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">4,2</span>
+</div>
+<button aria-label="Simular nota necesaria para salvar Historia" class="font-label-md text-label-md text-error font-bold flex items-center gap-0.5 hover:underline self-end">
+<span>¿Cuánto necesito?</span>
+<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Ciencias Naturales -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col space-y-space-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between gap-2">
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Ciencias Naturales</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Biología / Física / Química • 3 evals</p>
+</div>
+<!-- Average Badge -->
+<div class="bg-secondary-container/80 text-on-secondary-container px-3 py-1 rounded-xl flex flex-col items-center justify-center shrink-0">
+<span class="text-[10px] font-bold uppercase tracking-wider">Promedio</span>
+<span class="font-grade-display text-grade-display font-extrabold leading-none">5,1</span>
+</div>
+</div>
+<!-- Grades Pill Flow -->
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<span class="text-[11px] font-semibold text-on-surface-variant">Notas:</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">5,0</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">5,5</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">4,8</span>
+</div>
+</div>
+<!-- Card 5: Inglés -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col space-y-space-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between gap-2">
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Inglés</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Prof. Miss Katherine • 3 evals</p>
+</div>
+<!-- Average Badge -->
+<div class="bg-secondary-container/80 text-on-secondary-container px-3 py-1 rounded-xl flex flex-col items-center justify-center shrink-0">
+<span class="text-[10px] font-bold uppercase tracking-wider">Promedio</span>
+<span class="font-grade-display text-grade-display font-extrabold leading-none">6,7</span>
+</div>
+</div>
+<!-- Grades Pill Flow -->
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<span class="text-[11px] font-semibold text-on-surface-variant">Notas:</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">6,8</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">7,0</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">6,4</span>
+</div>
+</div>
+<!-- Card 6: Educación Física y Salud -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col space-y-space-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between gap-2">
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Educación Física y Salud</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Prof. Navarro • 2 evals</p>
+</div>
+<!-- Average Badge -->
+<div class="bg-secondary-container/80 text-on-secondary-container px-3 py-1 rounded-xl flex flex-col items-center justify-center shrink-0">
+<span class="text-[10px] font-bold uppercase tracking-wider">Promedio</span>
+<span class="font-grade-display text-grade-display font-extrabold leading-none">6,6</span>
+</div>
+</div>
+<!-- Grades Pill Flow -->
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<span class="text-[11px] font-semibold text-on-surface-variant">Notas:</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">6,5</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-bold">6,8</span>
+</div>
+</div>
+</div>
+<!-- Motivational Student Banner & Quick Tips -->
+<div class="w-full bg-surface-container-low rounded-xl p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0 text-on-secondary-container">
+<span class="material-symbols-outlined text-[22px]">tips_and_updates</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-label-lg text-label-lg font-bold text-on-surface">Tu meta de recuperación</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Con un 4,6 en la última prueba de Historia, cierras el año con todas las materias aprobadas.</p>
+</div>
+</div>
+<!-- Sticky / Bottom Floating Action Button Container -->
+<div class="sticky bottom-4 z-40 flex justify-center w-full px-2 pt-2">
+<button aria-label="Añadir nueva nota" class="w-full max-w-sm bg-primary-container text-on-primary py-3.5 px-6 rounded-full shadow-xl flex items-center justify-center gap-2 font-label-lg text-label-lg font-bold tracking-wide active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[22px]">add</span>
+<span>+ Agregar Nota</span>
+</button>
+</div>
+</div>
+<script>
+  // Micro-interaction for Segmented Control switcher
+  document.querySelectorAll('[role="tablist"] button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[role="tablist"] button').forEach((b) => {
+        b.setAttribute('aria-selected', 'false');
+        b.className = 'flex-1 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all text-center';
+        b.innerHTML = b.textContent.trim();
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'flex-1 py-2 rounded-lg font-label-lg text-label-lg bg-surface-container-lowest text-primary-container shadow-sm font-bold transition-all text-center flex items-center justify-center gap-1';
+      btn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> ${btn.textContent.trim()}`;
+    });
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(15,23,42,0.04)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[44px] transition-colors text-primary-container font-semibold" data-path="notas" href="#"><span class="material-symbols-outlined text-[24px]">school</span><span class="font-label-md text-label-md">Notas</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="simulador" href="#"><span class="material-symbols-outlined text-[24px]">calculate</span><span class="font-label-md text-label-md">Simulador</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="nueva-nota" href="#"><span class="material-symbols-outlined text-[24px]">add_circle</span><span class="font-label-md text-label-md">Nueva Nota</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="perfil" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="font-label-md text-label-md">Perfil</span></a></div></nav></body></html>
