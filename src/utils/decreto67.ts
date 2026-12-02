@@ -202,8 +202,9 @@ export function evaluateDecreto67(
   summaries: SubjectSummary[],
   period: ViewPeriod
 ): Decreto67Evaluation {
-  const graded = summaries.filter((s) => s.activeAverage !== null);
-  const ungradedCount = summaries.length - graded.length;
+  const promotionSummaries = summaries.filter((s) => s.subject.affectsPromotion !== false);
+  const graded = promotionSummaries.filter((s) => s.activeAverage !== null);
+  const ungradedCount = promotionSummaries.length - graded.length;
 
   if (graded.length === 0) {
     return {

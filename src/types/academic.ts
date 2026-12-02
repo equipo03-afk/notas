@@ -20,10 +20,11 @@ export type CourseLevel =
 
 export interface School {
   id: string;
+  rbd?: string | number | null;
   name: string;
   commune: string;
   region: string;
-  dependency: 'Municipal' | 'Servicio Local' | 'Particular Subvencionado' | 'Particular Pagado';
+  dependency?: 'Municipal' | 'Servicio Local' | 'Particular Subvencionado' | 'Particular Pagado' | string;
   isCustom?: boolean;
 }
 
@@ -39,6 +40,8 @@ export interface Subject {
   id: string;
   name: string;
   teacher?: string;
+  colorHex?: string;
+  affectsPromotion?: boolean;
   sem1: GradeEntry[];
   sem2: GradeEntry[];
 }
@@ -46,13 +49,15 @@ export interface Subject {
 export interface StudentProfile {
   name: string;
   school: School;
-  course: CourseLevel;
+  customSchoolName?: string | null;
+  course: CourseLevel | string;
 }
 
 export interface AppState {
   profile: StudentProfile;
   activePeriod: ViewPeriod;
   subjects: Subject[];
+  academicYearId?: string | null;
 }
 
 export interface SemesterAverageResult {
@@ -120,4 +125,52 @@ export interface HypotheticalGrade {
   value: number;
   weightPercent?: number;
   label?: string;
+}
+
+// Supabase PostgreSQL Row Types
+export interface DbSchoolRow {
+  id: string;
+  rbd?: string | number | null;
+  name: string;
+  commune: string | null;
+  region: string | null;
+  dependency?: string | null;
+  created_by?: string | null;
+}
+
+export interface DbProfileRow {
+  id: string;
+  full_name: string | null;
+  school_id: string | null;
+  custom_school_name: string | null;
+  current_grade_level: string | null;
+  school?: DbSchoolRow | null;
+}
+
+export interface DbAcademicYearRow {
+  id: string;
+  user_id: string;
+  is_current: boolean;
+  active_semester: number | null;
+}
+
+export interface DbGradeRow {
+  id: string;
+  user_id: string;
+  subject_id: string;
+  semester: number;
+  score: number;
+  title: string | null;
+  weight_percentage: number | null;
+  created_at?: string;
+}
+
+export interface DbSubjectRow {
+  id: string;
+  user_id: string;
+  academic_year_id: string;
+  name: string;
+  color_hex: string | null;
+  affects_promotion: boolean | null;
+  grades?: DbGradeRow[];
 }

@@ -10,10 +10,10 @@ interface SubjectCardProps {
     subjectId: string,
     semester: SemesterId,
     grade: Omit<GradeEntry, 'id' | 'createdAt'>
-  ) => void;
-  onDeleteGrade: (subjectId: string, semester: SemesterId, gradeId: string) => void;
-  onRenameSubject: (subjectId: string, nextName: string, nextTeacher?: string) => void;
-  onDeleteSubject: (subjectId: string) => void;
+  ) => Promise<void> | void;
+  onDeleteGrade: (subjectId: string, semester: SemesterId, gradeId: string) => Promise<void> | void;
+  onRenameSubject: (subjectId: string, nextName: string, nextTeacher?: string) => Promise<void> | void;
+  onDeleteSubject: (subjectId: string) => Promise<void> | void;
 }
 
 export const SubjectCard: React.FC<SubjectCardProps> = ({
@@ -27,6 +27,7 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({
   const { subject, sem1, sem2, activeAverage, isFailing, isProjectedAnnual } = summary;
 
   const [isAdding, setIsAdding] = useState(false);
+  const [isSubmittingGrade, setIsSubmittingGrade] = useState(false);
   const [gradeText, setGradeText] = useState('');
   const [evalLabel, setEvalLabel] = useState('');
   const [weightText, setWeightText] = useState('');
@@ -58,7 +59,7 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({
     setInputError('');
   };
 
-  const handleSubmitGrade = (e: React.FormEvent) => {
+  const handleSubmitGrade = async (e: React.FormEvent) => {
     e.preventDefault();
     const parsedGrade = parseChileanGradeInput(gradeText);
     if (parsedGrade === null) {
@@ -76,17 +77,22 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({
       parsedWeight = Math.round(w);
     }
 
-    onAddGrade(subject.id, effectiveSemester, {
-      value: parsedGrade,
-      label: evalLabel.trim() || undefined,
-      weightPercent: parsedWeight,
-    });
+    setIsSubmittingGrade(true);
+    try {
+      await onAddGrade(subject.id, effectiveSemester, {
+        value: parsedGrade,
+        label: evalLabel.trim() || undefined,
+        weightPercent: parsedWeight,
+      });
 
-    setGradeText('');
-    setEvalLabel('');
-    setWeightText('');
-    setInputError('');
-    setIsAdding(false);
+      setGradeText('');
+      setEvalLabel('');
+      setWeightText('');
+      setInputError('');
+      setIsAdding(false);
+    } finally {
+      setIsSubmittingGrade(false);
+    }
   };
 
   const handleSaveSubjectEdit = (e: React.FormEvent) => {
@@ -355,9 +361,10 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-white text-xs font-semibold hover:bg-blue-800 transition-colors min-h-[36px]"
+                disabled={isSubmittingGrade}
+                className="px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-white text-xs font-semibold hover:bg-blue-800 disabled:opacity-60 transition-colors min-h-[36px]"
               >
-                Guardar
+                {isSubmittingGrade ? 'Guardando...' : 'Guardar'}
               </button>
             </div>
           </div>

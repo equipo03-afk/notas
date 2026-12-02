@@ -1,42 +1,92 @@
-import React, { useState } from 'react';
-import { BookOpen, CheckCircle2, GraduationCap, RotateCcw, Scale, Sparkles, User } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  BookOpen,
+  CheckCircle2,
+  GraduationCap,
+  Loader2,
+  LogIn,
+  LogOut,
+  RotateCcw,
+  Save,
+  Scale,
+  Sparkles,
+  User,
+} from 'lucide-react';
 import { COURSE_LEVELS } from '../data/chileanSchools';
 import { CourseLevel, School, StudentProfile } from '../types/academic';
 import { SchoolAutocomplete } from './SchoolAutocomplete';
 
 interface ProfilePanelProps {
   profile: StudentProfile;
-  onUpdateProfile: (next: StudentProfile) => void;
+  userId?: string | null;
+  userEmail?: string | null;
+  onUpdateProfile: (next: StudentProfile) => Promise<boolean> | void;
   onLoadSampleData: () => void;
   onResetData: () => void;
+  onSignOut?: () => Promise<void>;
+  onOpenAuth?: () => void;
   onGoToDashboard?: () => void;
 }
 
 export const ProfilePanel: React.FC<ProfilePanelProps> = ({
   profile,
+  userId,
+  userEmail,
   onUpdateProfile,
   onLoadSampleData,
   onResetData,
+  onSignOut,
+  onOpenAuth,
   onGoToDashboard,
 }) => {
+  const [draftName, setDraftName] = useState(profile.name);
+  const [draftCourse, setDraftCourse] = useState(profile.course);
+  const [draftSchool, setDraftSchool] = useState(profile.school);
+  const [isSaving, setIsSaving] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+
+  useEffect(() => {
+    setDraftName(profile.name);
+    setDraftCourse(profile.course);
+    setDraftSchool(profile.school);
+  }, [profile]);
 
   const showToast = (msg: string) => {
     setFeedback(msg);
     window.setTimeout(() => setFeedback(null), 2600);
   };
 
-  const handleNameChange = (name: string) => {
-    onUpdateProfile({ ...profile, name });
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSaving(true);
+    try {
+      const ok = await onUpdateProfile({
+        ...profile,
+        name: draftName.trim() || 'Estudiante',
+        course: draftCourse,
+        school: draftSchool,
+        customSchoolName: draftSchool.id === 'custom-profile-school' ? draftSchool.name : null,
+      });
+      if (ok !== false) {
+        showToast(userId ? 'Perfil guardado en tu cuenta.' : 'Perfil actualizado.');
+      }
+    } finally {
+      setIsSaving(false);
+    }
   };
 
-  const handleSchoolSelect = (school: School) => {
-    onUpdateProfile({ ...profile, school });
-    showToast(`Colegio actualizado: ${school.name}`);
-  };
-
-  const handleCourseChange = (course: CourseLevel) => {
-    onUpdateProfile({ ...profile, course });
+  const handleSchoolSelect = async (school: School) => {
+    setDraftSchool(school);
+    const ok = await onUpdateProfile({
+      ...profile,
+      name: draftName.trim() || profile.name,
+      course: draftCourse,
+      school,
+      customSchoolName: school.id === 'custom-profile-school' ? school.name : null,
+    });
+    if (ok !== false) {
+      showToast(`Colegio actualizado: ${school.name}`);
+    }
   };
 
   return (
@@ -47,7 +97,9 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
             Perfil Escolar y Normativa
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Configura tu establecimiento, curso y gestiona los datos guardados automáticamente en tu dispositivo.
+            {userId
+              ? `Sesión activa (${userEmail || 'Cuenta estudiante'}). Tus datos se respaldan en PostgreSQL.`
+              : 'Estás en Modo Invitado (demo local). Regístrate para guardar tus notas en la nube.'}
           </p>
         </div>
         {feedback && (
@@ -60,7 +112,10 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Main Profile Form */}
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
+        <form
+          onSubmit={handleSaveProfile}
+          className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5"
+        >
           <div className="space-y-1.5">
             <label htmlFor="student-name-input" className="text-sm font-semibold text-slate-800">
               Nombre del Estudiante
@@ -70,8 +125,8 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
               <input
                 id="student-name-input"
                 type="text"
-                value={profile.name}
-                onChange={(e) => handleNameChange(e.target.value)}
+                value={draftName}
+                onChange={(e) => setDraftName(e.target.value)}
                 placeholder="Ej: Martina González"
                 className="w-full h-11 pl-10 pr-4 rounded-xl bg-white border border-slate-300 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:border-transparent"
               />
@@ -79,7 +134,8 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
           </div>
 
           <SchoolAutocomplete
-            selectedSchool={profile.school}
+            selectedSchool={draftSchool}
+            userId={userId}
             onSelectSchool={handleSchoolSelect}
           />
 
@@ -91,10 +147,13 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
               <GraduationCap className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
               <select
                 id="course-select"
-                value={profile.course}
-                onChange={(e) => handleCourseChange(e.target.value as CourseLevel)}
+                value={draftCourse}
+                onChange={(e) => setDraftCourse(e.target.value as CourseLevel)}
                 className="w-full h-11 pl-10 pr-8 rounded-xl bg-white border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:border-transparent cursor-pointer"
               >
+                {!COURSE_LEVELS.includes(draftCourse as CourseLevel) && (
+                  <option value={draftCourse}>{draftCourse}</option>
+                )}
                 {COURSE_LEVELS.map((lvl) => (
                   <option key={lvl} value={lvl}>
                     {lvl}
@@ -105,12 +164,58 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
           </div>
 
           <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="submit"
+              disabled={isSaving}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1D4ED8] text-white hover:bg-blue-800 disabled:opacity-60 text-sm font-semibold transition-colors min-h-[44px]"
+            >
+              {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+              <span>{isSaving ? 'Guardando...' : 'Guardar perfil'}</span>
+            </button>
+
             <div className="flex flex-wrap items-center gap-2.5">
+              {onGoToDashboard && (
+                <button
+                  type="button"
+                  onClick={onGoToDashboard}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-50 text-[#1D4ED8] hover:bg-blue-100 text-xs font-semibold transition-colors min-h-[44px]"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>Ir a mis notas</span>
+                </button>
+              )}
+
+              {userId && onSignOut ? (
+                <button
+                  type="button"
+                  onClick={onSignOut}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-50 text-[#EF4444] hover:bg-red-100 text-xs font-semibold transition-colors min-h-[44px]"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span>Cerrar sesión</span>
+                </button>
+              ) : (
+                onOpenAuth && (
+                  <button
+                    type="button"
+                    onClick={onOpenAuth}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 text-[#10B981] hover:bg-emerald-100 text-xs font-semibold transition-colors min-h-[44px]"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    <span>Iniciar sesión / Crear cuenta</span>
+                  </button>
+                )
+              )}
+            </div>
+          </div>
+
+          {!userId && (
+            <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => {
                   onLoadSampleData();
-                  showToast('Datos de ejemplo cargados correctamente.');
+                  showToast('Datos de ejemplo cargados en modo invitado.');
                 }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-50 text-[#1D4ED8] hover:bg-blue-100 text-xs font-semibold transition-colors min-h-[44px]"
               >
@@ -121,7 +226,7 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
                 type="button"
                 onClick={() => {
                   onResetData();
-                  showToast('Notas reiniciadas. Puedes comenzar desde cero.');
+                  showToast('Notas reiniciadas en modo invitado.');
                 }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition-colors min-h-[44px]"
               >
@@ -129,19 +234,8 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
                 <span>Reiniciar datos</span>
               </button>
             </div>
-
-            {onGoToDashboard && (
-              <button
-                type="button"
-                onClick={onGoToDashboard}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1D4ED8] text-white hover:bg-blue-800 text-sm font-semibold transition-colors min-h-[44px]"
-              >
-                <BookOpen className="w-4 h-4" />
-                <span>Ir a mis notas</span>
-              </button>
-            )}
-          </div>
-        </div>
+          )}
+        </form>
 
         {/* Decreto 67 Rules Reference */}
         <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
